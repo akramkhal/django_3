@@ -11,6 +11,12 @@ from webapp.forms import ArticleForm, SimpleSearchForm
 from webapp.models import Article
 
 
+def get_liked_article_ids(user):
+    if not user.is_authenticated:
+        return []
+    return list(user.article_likes.values_list('article_id', flat=True))
+
+
 class IndexView(ListView):
     template_name = 'article/index.html'
     context_object_name = 'articles'
@@ -35,6 +41,7 @@ class IndexView(ListView):
     def get_context_data(self, *args, **kwargs):
         context = super().get_context_data(*args, **kwargs)
         context['form'] = self.form
+        context['liked_article_ids'] = get_liked_article_ids(self.request.user)
         if self.search_value:
             context['query'] = urlencode({'search': self.search_value})
             context['search'] = self.search_value
@@ -49,6 +56,7 @@ class IndexView(ListView):
             queryset = queryset.filter(query)
         return queryset
 
+
 class ArticleView(DetailView):
     template_name = 'article/view.html'
     model = Article
@@ -56,6 +64,7 @@ class ArticleView(DetailView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['comments'] = self.object.comments.order_by('-created_at')
+        context['liked_article_ids'] = get_liked_article_ids(self.request.user)
         return context
 
 
@@ -98,4 +107,3 @@ class TestView(View):
         print(kwargs)
         print(self.request.user)
         return JsonResponse({'test': 123, 'qwe': 'Text'})
-

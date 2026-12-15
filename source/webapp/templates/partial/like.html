@@ -1,0 +1,10 @@
+<div class="likes mt-2">
+    {% if request.user.is_authenticated %}
+        <button type="button" class="btn-solid theme-primary like-button"
+                data-like-url="{{ like_url }}" data-unlike-url="{{ unlike_url }}"
+                data-liked="{% if obj.pk in liked_ids %}true{% else %}false{% endif %}">
+            {% if obj.pk in liked_ids %}Анлайк{% else %}Лайк{% endif %}
+        </button>
+    {% endif %}
+    <span class="ms-2">Лайков: <span class="like-count">{{ obj.like_count }}</span></span>
+</div>

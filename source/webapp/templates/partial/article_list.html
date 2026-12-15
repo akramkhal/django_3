@@ -30,6 +30,9 @@
                                href="{% url 'webapp:test' article.pk %}"
                                class="btn-solid theme-success button_press">Нажми</a>
                         </div>
+                        {% url 'webapp:article_like' article.pk as like_url %}
+                        {% url 'webapp:article_unlike' article.pk as unlike_url %}
+                        {% include 'partial/like.html' with obj=article liked_ids=liked_article_ids %}
                     </div>
                 </div>
 

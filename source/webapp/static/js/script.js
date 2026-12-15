@@ -21,9 +21,33 @@ function onClick(event) {
 }
 
 
+function onLikeClick(event) {
+    let button = event.currentTarget;
+    let liked = button.dataset.liked === 'true';
+    let url = liked ? button.dataset.unlikeUrl : button.dataset.likeUrl;
+
+    makeRequest(url, function () {
+        if (this.status !== 200) {
+            console.log('Ошибка:', this.status);
+            return;
+        }
+        let data = JSON.parse(this.response);
+        button.dataset.liked = data.liked;
+        button.textContent = data.liked ? 'Анлайк' : 'Лайк';
+        let counter = button.closest('.likes').querySelector('.like-count');
+        counter.textContent = data.likes;
+    });
+}
+
+
 window.addEventListener('load', () => {
     const buttons = document.querySelectorAll('.button_press');
     buttons.forEach(button => {
         button.addEventListener('click', onClick)
+    });
+
+    const likeButtons = document.querySelectorAll('.like-button');
+    likeButtons.forEach(button => {
+        button.addEventListener('click', onLikeClick);
     });
 });

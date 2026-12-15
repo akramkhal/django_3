@@ -9,11 +9,13 @@ class Article(models.Model):
                                verbose_name="Контент")
     status = models.ForeignKey('webapp.Status', related_name='articles', null=True, on_delete=models.CASCADE,
                                verbose_name='Статус')
-    author = models.ForeignKey(get_user_model(), related_name='articles', on_delete=models.CASCADE,verbose_name='Автор')
+    author = models.ForeignKey(get_user_model(), related_name='articles', on_delete=models.CASCADE,
+                               verbose_name='Автор')
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")
     updated_at = models.DateTimeField(auto_now=True, verbose_name="Дата обновления")
     tags = models.ManyToManyField('webapp.Tag', related_name='articles', through='webapp.ArticleTag',
                                   through_fields=('article', 'tag'), blank=True, verbose_name='Теги')
+    like_count = models.PositiveIntegerField(default=0, verbose_name='Количество лайков')
 
     def __str__(self):
         return f'{self.pk} - {self.title}'

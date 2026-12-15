@@ -15,6 +15,9 @@
             <h3 class="mt-2 mb-0 ">Title: {{ article.title }}</h3>
             <p class="card-text fg-1">content: {{ article.content }}</p>
             <small class="fg-2">author: {{ article.author }}</small>
+            {% url 'webapp:article_like' article.pk as like_url %}
+            {% url 'webapp:article_unlike' article.pk as unlike_url %}
+            {% include 'partial/like.html' with obj=article liked_ids=liked_article_ids %}
             <div>
                 {% if perms.webapp.change_article or article.author == request.user  %}
                 <a role="button" href="{% url 'webapp:article_update' article.pk %}"

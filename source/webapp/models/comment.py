@@ -6,7 +6,9 @@ class Comment(models.Model):
     article = models.ForeignKey('webapp.Article', related_name='comments', on_delete=models.CASCADE,
                                 verbose_name='Статья')
     text = models.TextField(max_length=600, verbose_name='Комментарий')
-    author = models.ForeignKey(get_user_model(), related_name='comments', on_delete=models.CASCADE,verbose_name='Автор')
+    author = models.ForeignKey(get_user_model(), related_name='comments', on_delete=models.CASCADE,
+                               verbose_name='Автор')
+    like_count = models.PositiveIntegerField(default=0, verbose_name='Количество лайков')
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")
     updated_at = models.DateTimeField(auto_now=True, verbose_name="Дата обновления")
 
