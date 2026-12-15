@@ -17,6 +17,12 @@ def get_liked_article_ids(user):
     return list(user.article_likes.values_list('article_id', flat=True))
 
 
+def get_liked_comment_ids(user):
+    if not user.is_authenticated:
+        return []
+    return list(user.comment_likes.values_list('comment_id', flat=True))
+
+
 class IndexView(ListView):
     template_name = 'article/index.html'
     context_object_name = 'articles'
@@ -65,6 +71,7 @@ class ArticleView(DetailView):
         context = super().get_context_data(**kwargs)
         context['comments'] = self.object.comments.order_by('-created_at')
         context['liked_article_ids'] = get_liked_article_ids(self.request.user)
+        context['liked_comment_ids'] = get_liked_comment_ids(self.request.user)
         return context
 
 
